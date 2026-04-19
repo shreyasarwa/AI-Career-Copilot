@@ -1,5 +1,7 @@
 # AI Career Copilot
 
+**Live Demo:** [https://ai-career-copilot-tan.vercel.app](https://ai-career-copilot-tan.vercel.app)
+
 AI Career Copilot is an intelligent web application designed to streamline the job search process. It helps users manage their job applications by automating job analysis, evaluating match potential, tailoring resumes using OpenAI, and keeping track of application statuses.
 
 ## Tech Stack
