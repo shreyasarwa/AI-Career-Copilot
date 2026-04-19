@@ -1,0 +1,23 @@
+#!/bin/sh
+# Maven Wrapper script
+# Simplified version that downloads and runs Maven
+
+set -e
+
+MAVEN_HOME="${HOME}/.m2/wrapper/dists/apache-maven-3.9.9"
+MAVEN_URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz"
+
+if [ ! -f "${MAVEN_HOME}/bin/mvn" ]; then
+    echo "Downloading Maven 3.9.9..."
+    mkdir -p "${MAVEN_HOME}"
+    TMPFILE=$(mktemp)
+    curl -fsSL "${MAVEN_URL}" -o "${TMPFILE}"
+    tar xzf "${TMPFILE}" -C "${MAVEN_HOME}" --strip-components=1
+    rm -f "${TMPFILE}"
+    echo "Maven downloaded successfully."
+fi
+
+JAVA_HOME=$(/usr/libexec/java_home 2>/dev/null || echo "$JAVA_HOME")
+export JAVA_HOME
+
+exec "${MAVEN_HOME}/bin/mvn" "$@"
